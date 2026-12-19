@@ -1,0 +1,16 @@
+name: Toy shop
+description: A synthetic shop used only by the unit tests.
+data: unused.parquet
+time_column: week
+currency: "$"
+min_history_weeks: 8
+metrics:
+  revenue: {label: Revenue, numerator: revenue, format: money, higher_is_better: true, drivers: {identity: [orders, aov]}}
+  orders: {label: Orders, numerator: "1", format: int, higher_is_better: true}
+  aov: {label: AOV, numerator: revenue, denominator: "1", format: money, higher_is_better: true}
+  late_rate: {label: Late rate, numerator: "CASE WHEN is_late THEN 1 ELSE 0 END", denominator: "1", format: pct, higher_is_better: false, min_abs_change: 0.01}
+dimensions:
+  region: {label: Region}
+  city: {label: City, parent: region}
+  channel: {label: Channel}
+watch: [revenue, orders, late_rate]

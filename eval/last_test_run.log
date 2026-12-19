@@ -1,0 +1,95 @@
+OK  # 0 segment_drop  revenue   2018-04-23 planted=customer_state:SP found=customer_state:['SP'] detected=True
+OK  # 1 segment_late  late_rate 2017-04-10 planted=customer_state:RJ found=customer_state:['RJ'] detected=True
+OK  # 2 segment_drop  revenue   2018-02-12 planted=seller_state:PR found=seller_state:['PR'] detected=False
+OK  # 3 segment_drop  revenue   2018-03-19 planted=payment_type:boleto found=payment_type:['boleto'] detected=True
+OK  # 4 segment_drop  revenue   2018-04-23 planted=customer_state:SP found=customer_state:['SP'] detected=True
+OK  # 5 segment_late  late_rate 2017-07-10 planted=customer_region:South found=customer_region:['South'] detected=True
+OK  # 6 broad_drop    revenue   2017-07-17 planted=None:None found=None:None detected=True
+MISS # 7 segment_drop  revenue   2017-03-27 planted=payment_type:boleto found=product_category:['small_appliances'] detected=True
+OK  # 8 segment_late  late_rate 2017-07-03 planted=payment_type:boleto found=payment_type:['boleto'] detected=True
+OK  # 9 segment_drop  revenue   2017-12-25 planted=payment_type:boleto found=payment_type:['boleto'] detected=True
+OK  #10 broad_drop    revenue   2017-06-26 planted=None:None found=None:None detected=True
+OK  #11 broad_drop    revenue   2017-10-09 planted=None:None found=None:None detected=False
+OK  #12 segment_late  late_rate 2017-05-29 planted=customer_region:Northeast found=customer_region:['Northeast'] detected=True
+OK  #13 segment_late  late_rate 2017-07-31 planted=customer_region:South found=customer_region:['South'] detected=True
+MISS #14 segment_late  late_rate 2018-01-01 planted=product_category:health_beauty found=None:None detected=True
+OK  #15 segment_late  late_rate 2017-03-20 planted=seller_state:SC found=seller_state:['SC'] detected=True
+OK  #16 segment_drop  revenue   2017-07-31 planted=customer_region:South found=customer_region:['South'] detected=True
+OK  #17 segment_drop  revenue   2017-06-26 planted=payment_type:boleto found=payment_type:['boleto'] detected=True
+OK  #18 segment_drop  revenue   2018-01-22 planted=customer_state:SP found=customer_state:['SP'] detected=False
+OK  #19 segment_drop  revenue   2017-04-24 planted=payment_type:boleto found=payment_type:['boleto'] detected=True
+OK  #20 segment_late  late_rate 2018-02-05 planted=product_category:telephony found=product_category:['telephony'] detected=True
+MISS #21 segment_drop  revenue   2017-10-09 planted=payment_type:boleto found=product_category:['unknown', 'watches_gifts'] detected=True
+MISS #22 segment_late  late_rate 2018-04-09 planted=seller_state:PR found=None:None detected=True
+OK  #23 segment_drop  revenue   2018-01-01 planted=customer_region:South found=customer_region:['South'] detected=True
+OK  #24 segment_drop  revenue   2017-07-10 planted=payment_type:boleto found=payment_type:['boleto'] detected=True
+OK  #25 segment_drop  revenue   2018-01-29 planted=customer_state:RJ found=customer_state:['RJ'] detected=True
+OK  #26 segment_drop  revenue   2017-12-25 planted=payment_type:boleto found=payment_type:['boleto'] detected=True
+OK  #27 segment_late  late_rate 2018-06-18 planted=customer_state:MG found=customer_state:['MG'] detected=True
+OK  #28 segment_drop  revenue   2018-02-12 planted=payment_type:boleto found=payment_type:['boleto'] detected=True
+OK  #29 segment_drop  revenue   2017-10-30 planted=payment_type:boleto found=payment_type:['boleto'] detected=True
+MISS #30 segment_drop  revenue   2018-08-13 planted=payment_type:boleto found=seller_state:['PE', 'RJ'] detected=True
+OK  #31 broad_drop    revenue   2017-10-30 planted=None:None found=None:None detected=True
+OK  #32 segment_late  late_rate 2017-07-17 planted=seller_state:PR found=seller_state:['PR'] detected=True
+OK  #33 segment_late  late_rate 2017-06-19 planted=customer_state:SP found=customer_state:['SP'] detected=True
+MISS #34 segment_drop  revenue   2017-03-27 planted=payment_type:boleto found=product_category:['small_appliances'] detected=True
+OK  #35 broad_drop    revenue   2017-12-18 planted=None:None found=None:None detected=False
+MISS #36 segment_late  late_rate 2018-01-01 planted=seller_state:PR found=None:None detected=True
+OK  #37 segment_drop  revenue   2018-06-18 planted=payment_type:boleto found=payment_type:['boleto'] detected=False
+OK  #38 broad_drop    revenue   2018-03-12 planted=None:None found=None:None detected=False
+OK  #39 segment_drop  revenue   2018-02-12 planted=customer_state:SP found=customer_state:['SP'] detected=True
+OK  #40 segment_late  late_rate 2017-12-25 planted=payment_type:boleto found=payment_type:['boleto'] detected=True
+MISS #41 segment_drop  revenue   2017-10-09 planted=payment_type:boleto found=product_category:['unknown', 'watches_gifts'] detected=True
+OK  #42 segment_drop  revenue   2017-10-30 planted=payment_type:boleto found=payment_type:['boleto'] detected=True
+OK  #43 segment_late  late_rate 2018-03-26 planted=payment_type:boleto found=payment_type:['boleto'] detected=True
+MISS #44 segment_drop  revenue   2017-12-18 planted=payment_type:boleto found=None:None detected=False
+OK  #45 segment_drop  revenue   2018-04-09 planted=payment_type:boleto found=payment_type:['boleto'] detected=True
+OK  #46 segment_late  late_rate 2018-07-02 planted=product_category:computers_accessories found=product_category:['computers_accessories'] detected=True
+OK  #47 segment_drop  revenue   2018-04-02 planted=payment_type:boleto found=payment_type:['boleto'] detected=True
+OK  #48 segment_late  late_rate 2018-06-18 planted=customer_region:South found=customer_region:['South'] detected=True
+MISS #49 segment_late  late_rate 2018-04-30 planted=customer_state:MG found=customer_region:['North', 'Northeast', 'Central-West'] detected=True
+OK  #50 segment_late  late_rate 2018-01-22 planted=customer_state:MG found=customer_state:['MG'] detected=True
+OK  #51 segment_drop  revenue   2017-04-24 planted=customer_region:South found=customer_region:['South'] detected=True
+MISS #52 segment_drop  revenue   2017-12-18 planted=payment_type:boleto found=None:None detected=False
+MISS #53 segment_drop  revenue   2017-12-18 planted=payment_type:boleto found=None:None detected=False
+OK  #54 segment_drop  revenue   2017-06-26 planted=customer_region:South found=customer_region:['South'] detected=True
+MISS #55 segment_late  late_rate 2018-06-18 planted=seller_state:MG found=payment_type:['debit_card'] detected=True
+OK  #56 segment_late  late_rate 2017-04-03 planted=customer_region:Northeast found=customer_region:['Northeast'] detected=True
+OK  #57 segment_drop  revenue   2017-07-24 planted=customer_state:SP found=customer_state:['SP'] detected=True
+OK  #58 segment_drop  revenue   2018-01-01 planted=customer_state:SP found=customer_state:['SP'] detected=False
+OK  #59 segment_late  late_rate 2017-07-31 planted=seller_state:MG found=seller_state:['MG'] detected=True
+{
+  "split": "test",
+  "seed": 2026,
+  "n": 60,
+  "seconds": 705.2,
+  "detection_rate": 0.833,
+  "root_cause_top1": 0.783,
+  "root_cause_top3": 0.783,
+  "detection_total_only": 0.283,
+  "alerts_per_normal_week": {
+    "total_kpis": 0.28,
+    "deep_scan_segments": 6.85,
+    "deep_scan_bad_only": 1.72
+  },
+  "by_kind": {
+    "broad_drop": {
+      "n": 6,
+      "detected": 0.5,
+      "top1": 1.0,
+      "top3": 1.0
+    },
+    "segment_drop": {
+      "n": 32,
+      "detected": 0.781,
+      "top1": 0.75,
+      "top3": 0.75
+    },
+    "segment_late": {
+      "n": 22,
+      "detected": 1.0,
+      "top1": 0.773,
+      "top3": 0.773
+    }
+  }
+}

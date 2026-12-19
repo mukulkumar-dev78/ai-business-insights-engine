@@ -1,0 +1,72 @@
+# Semantic layer: the ONLY dataset-specific file. Swap this file to point the
+# analyst at a different business. Every metric is SUM(numerator) / SUM(denominator)
+# (denominator omitted = additive metric). This single form lets the engine
+# decompose ANY metric change into "where" (segments) and "why" (mix vs rate).
+
+name: Olist marketplace
+description: >
+  A multi-seller online marketplace. Customers buy products from independent
+  sellers; the platform handles payment and delivery.
+data: data/processed/olist_orders.parquet
+time_column: week          # Monday-start weeks
+grain: week
+currency: "R$"
+min_history_weeks: 8
+
+metrics:
+  revenue:
+    label: Revenue (GMV)
+    numerator: revenue
+    format: money
+    higher_is_better: true
+    drivers: {identity: [orders, aov]}           # revenue = orders x AOV
+  orders:
+    label: Orders
+    numerator: "1"
+    format: int
+    higher_is_better: true
+  aov:
+    label: Average order value
+    numerator: revenue
+    denominator: "1"
+    format: money
+    higher_is_better: true
+  late_rate:
+    label: Late delivery rate
+    numerator: "CASE WHEN is_late THEN 1 ELSE 0 END"
+    denominator: "CASE WHEN is_late IS NULL THEN 0 ELSE 1 END"
+    format: pct
+    min_abs_change: 0.01          # ignore moves smaller than 1 percentage point
+    higher_is_better: false
+  delivery_days:
+    label: Avg delivery time (days)
+    numerator: "COALESCE(delivery_days, 0)"
+    denominator: "CASE WHEN delivery_days IS NULL THEN 0 ELSE 1 END"
+    format: num
+    higher_is_better: false
+  bad_review_rate:
+    label: Bad review rate (1-2 stars)
+    numerator: "CASE WHEN review_score <= 2 THEN 1 ELSE 0 END"
+    denominator: "CASE WHEN review_score IS NULL THEN 0 ELSE 1 END"
+    format: pct
+    min_abs_change: 0.01
+    higher_is_better: false
+    drivers: {related: [late_rate, delivery_days]}
+  cancel_rate:
+    label: Cancellation rate
+    numerator: "CASE WHEN status = 'canceled' THEN 1 ELSE 0 END"
+    denominator: "1"
+    format: pct
+    min_abs_change: 0.005
+    higher_is_better: false
+
+dimensions:
+  customer_region: {label: Customer region}
+  customer_state: {label: Customer state, parent: customer_region}
+  product_category: {label: Product category, max_segments: 30}
+  seller_state: {label: Seller state, max_segments: 15}
+  seller_id: {label: Seller, max_segments: 40}
+  payment_type: {label: Payment type}
+
+# Monitoring scope: the KPIs the Monitor agent watches every week.
+watch: [revenue, orders, aov, late_rate, bad_review_rate, cancel_rate]

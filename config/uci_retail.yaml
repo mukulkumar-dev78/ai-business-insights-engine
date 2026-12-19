@@ -1,0 +1,46 @@
+# Second business, same code: a UK online gift wholesaler (UCI Online Retail II).
+# Only this file is new - proof that the analyst is domain-agnostic.
+
+name: UK online gift retailer
+description: >
+  An online retailer selling giftware and home decor, mostly to small
+  wholesale buyers in the UK and Europe.
+data: data/processed/uci_retail.parquet
+time_column: week
+grain: week
+currency: "£"
+min_history_weeks: 8
+
+metrics:
+  revenue:
+    label: Revenue
+    numerator: revenue
+    format: money
+    higher_is_better: true
+    drivers: {identity: [orders, aov]}
+  orders:
+    label: Orders
+    numerator: orders
+    format: int
+    higher_is_better: true
+  aov:
+    label: Average order value
+    numerator: revenue
+    denominator: orders
+    format: money
+    higher_is_better: true
+  cancel_rate:
+    label: Cancelled value share
+    numerator: cancelled_value
+    denominator: revenue
+    format: pct
+    min_abs_change: 0.01
+    higher_is_better: false
+
+dimensions:
+  market: {label: Market}
+  country: {label: Country, parent: market, max_segments: 15}
+  customer_type: {label: Customer type}
+  product: {label: Product, max_segments: 40}
+
+watch: [revenue, orders, aov, cancel_rate]
