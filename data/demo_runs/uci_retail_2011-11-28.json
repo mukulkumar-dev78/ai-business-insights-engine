@@ -12,9 +12,9 @@
  "trace": [
   {
    "agent": "Monitor",
-   "detail": "0 KPI alert(s), 0 hidden segment problem(s)",
+   "detail": "0 KPI alert(s), 0 segment problem(s) hidden behind normal totals",
    "llm": false,
-   "seconds": 1.9
+   "seconds": 1.43
   },
   {
    "agent": "Triage",

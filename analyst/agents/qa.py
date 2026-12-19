@@ -92,6 +92,8 @@ class QA:
             + f"\nTable `fact` columns: {self.ds.schema_text()}\n"
             "Rules: always get numbers from tools - never guess or do mental maths on large numbers. "
             "Prefer metric_trend / breakdown / investigate; use run_sql only when needed. "
+            "When ranking segments by a rate, ignore segments too small to trust (fewer than 30 in the "
+            "denominator), show the count next to each rate, and mention the cut-off. "
             "Answer in 2-6 short sentences or a small table, plain business language, and say which "
             "period the numbers cover. If the data cannot answer, say so.")
         msgs = [{"role": "system", "content": system}] + (history or []) + [{"role": "user", "content": question}]

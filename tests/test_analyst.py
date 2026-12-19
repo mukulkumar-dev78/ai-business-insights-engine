@@ -116,3 +116,16 @@ def test_full_pipeline_runs_offline():
     assert state["verifier"]["passed"]
     assert "S1" in state["memo"]
     assert [t["agent"] for t in state["trace"]][:3] == ["Monitor", "Triage", "Investigator"]
+
+
+def test_parallel_queries_do_not_collide():
+    """The web app runs overlapping reruns in threads; they share one Dataset."""
+    from concurrent.futures import ThreadPoolExecutor
+    ds = toy()
+    expected = ds.series("revenue")["value"].sum()
+    with ThreadPoolExecutor(4) as pool:
+        results = list(pool.map(lambda _: (ds.series("revenue")["value"].sum(),
+                                           len(ds.run_sql("SELECT * FROM fact LIMIT 5"))), range(16)))
+    assert all(abs(r - expected) < 1e-6 and n == 5 for r, n in results)
+    with pytest.raises(Exception):   # the sandbox stays sandboxed through per-thread cursors
+        ds.run_sql("SELECT * FROM read_csv_auto('tests/toy.yaml')")

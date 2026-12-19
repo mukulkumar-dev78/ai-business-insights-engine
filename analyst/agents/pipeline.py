@@ -86,7 +86,7 @@ class Analyst:
                 "segment": r.segment, "actual": self.ds.fmt(r.metric, r.actual),
                 "expected": self.ds.fmt(r.metric, r.expected), "z": round(float(r.z), 1)}
                for r in (hidden.itertuples() if len(hidden) else [])]
-        detail = f"{len(alerts)} KPI alert(s), {len(hid)} hidden segment problem(s)"
+        detail = f"{len(alerts)} KPI alert(s), {len(hid)} segment problem(s) hidden behind normal totals"
         return {"alerts": alerts, "hidden": hid, "trace": self._log(state, "Monitor", detail, t0)}
 
     def triage(self, state: State) -> dict:
@@ -188,7 +188,9 @@ class Analyst:
                      "You write a one-page executive memo for a busy manager. Markdown. Sections: "
                      "a bold one-line headline; '### What happened'; '### Why'; '### What happens next'; "
                      "'### Recommended actions'; '### Confidence & caveats'. Plain business English, short "
-                     "sentences, no jargon (say 'share of the drop', not 'movement share'). "
+                     "sentences, no jargon (say 'share of the drop', not 'movement share'). Describe direction "
+                     "in words and drop the sign: 'revenue fell 42%', never 'a decrease of -42%'. "
+                     "Say 'improved' or 'worsened' only according to the facts' 'direction' field. "
                      "STRICT RULE: use only numbers that appear in the facts, copied exactly. Never compute "
                      "new numbers. The facts show WHERE a change is concentrated, not WHY it happened: never "
                      "state a reason the facts do not contain (e.g. 'a product defect') - phrase possible "

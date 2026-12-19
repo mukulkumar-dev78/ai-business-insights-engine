@@ -1,7 +1,24 @@
 [theme]
 base = "light"
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap, sans-serif"
+headingFontWeights = 600
+baseFontSize = 15
+baseRadius = "8px"
 primaryColor = "#257de0"
 textColor = "#191919"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f6f7f9"
+borderColor = "#e6e6e6"
+showWidgetBorder = true
+showSidebarBorder = true
+linkColor = "#1b64be"
+
+[theme.sidebar]
+backgroundColor = "#fafafa"
+secondaryBackgroundColor = "#ffffff"
 
 [server]
 headless = true
+
+[client]
+toolbarMode = "minimal"

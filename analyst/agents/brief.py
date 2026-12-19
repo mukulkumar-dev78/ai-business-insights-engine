@@ -67,8 +67,9 @@ def investigation_facts(ds: Dataset, inv: dict, fc: dict | None = None) -> dict:
         f["drivers"] = drivers
     if m.format == "pct" and inv.get("den_now") and m.denominator_unit:
         # only when the denominator is a count (e.g. delivered orders), never for money
-        f[f"extra_{m.denominator_unit.replace(' ', '_')}_affected_this_week"] = \
-            f"{abs(inv['change']) * inv['den_now']:,.0f}"
+        n = abs(inv["change"]) * inv["den_now"]
+        f["size_in_counts"] = (f"about {n:,.0f} {'more' if inv['change'] > 0 else 'fewer'} "
+                               f"{m.denominator_unit} counted in '{m.label}' than at the normal rate")
     if fc:
         f["forecast_next_4_weeks"] = [f"{p['week']}: {ds.fmt(inv['metric'], p['value'])} "
                                       f"(range {ds.fmt(inv['metric'], p['low'])} to {ds.fmt(inv['metric'], p['high'])})"

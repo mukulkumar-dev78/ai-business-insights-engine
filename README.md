@@ -6,6 +6,14 @@
 
 [Live demo](#) · [How it works](#how-it-works) · [Proof it works](#proof-it-works-measured-not-claimed) · [Run locally](#run-locally)
 
+![Investigation for Black Friday 2017: the AI memo with every number verified, next to the seven agent steps that produced it](docs/investigation.png)
+
+<details><summary>Overview screen</summary>
+
+![Weekly KPIs with alerts, the revenue trend against its normal range, and segment-level problems](docs/overview.png)
+
+</details>
+
 ---
 
 ## What it does

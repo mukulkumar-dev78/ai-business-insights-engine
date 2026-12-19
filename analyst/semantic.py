@@ -6,6 +6,7 @@ whole analyst domain-agnostic.
 """
 from __future__ import annotations
 
+import threading
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -61,6 +62,7 @@ class Dataset:
 
         self.con = duckdb.connect()
         self.con.execute("SET enable_progress_bar = false")
+        self._local = threading.local()   # one cursor per thread: the web app runs reruns in parallel
         if frame is None:
             frame = pd.read_parquet(ROOT / self.cfg["data"])
         self.load_frame(frame)
@@ -85,6 +87,20 @@ class Dataset:
         self.sandbox.execute("SET lock_configuration = true")
 
     # --------------------------------------------------------------- queries
+    def _cur(self, sandbox: bool = False) -> duckdb.DuckDBPyConnection:
+        """A cursor for the current thread. A DuckDB connection serves one call at a time;
+        cursors share the same in-memory database, so parallel requests never collide."""
+        con = self.sandbox if sandbox else self.con
+        key = "sandbox" if sandbox else "main"
+        cached = getattr(self._local, key, None)
+        if cached is None or cached[0] is not con:     # (re)create after load_frame swaps connections
+            cur = con.cursor()
+            if not sandbox:   # cosmetic; the sandbox keeps its locked configuration
+                cur.execute("SET enable_progress_bar = false")
+            cached = (con, cur)
+            setattr(self._local, key, cached)
+        return cached[1]
+
     def _exprs(self, m: Metric) -> tuple[str, str]:
         return f"SUM({m.numerator})", f"SUM({m.denominator})" if m.denominator else "NULL"
 
@@ -107,7 +123,7 @@ class Dataset:
         m = self.metrics[metric]
         num, den = self._exprs(m)
         where, params = self._where(filters)
-        df = self.con.execute(
+        df = self._cur().execute(
             f'SELECT "{self.time_col}" AS week, {num} AS num, {den} AS den '
             f"FROM fact {where} GROUP BY 1 ORDER BY 1", params).df()
         # make sure every week exists (a segment can have zero orders in a week)
@@ -136,7 +152,7 @@ class Dataset:
         cond = f'"{self.time_col}" IN ({week_list})'
         where = f"{where} AND {cond}" if where else f"WHERE {cond}"
         seg = self._segment_expr(dimension, metric)
-        df = self.con.execute(
+        df = self._cur().execute(
             f"SELECT {seg} AS segment, {num} AS num, {den} AS den "
             f"FROM fact {where} GROUP BY 1", params).df()
         df["segment"] = df["segment"].astype(str)
@@ -150,7 +166,7 @@ class Dataset:
         m = self.metrics[metric]
         num, den = self._exprs(m)
         seg = self._segment_expr(dimension, metric)
-        df = self.con.execute(
+        df = self._cur().execute(
             f'SELECT "{self.time_col}" AS week, {seg} AS segment, {num} AS num, {den} AS den '
             f"FROM fact GROUP BY 1, 2").df()
         df["segment"] = df["segment"].astype(str)
@@ -172,7 +188,7 @@ class Dataset:
         if metric:
             m = self.metrics[metric]
             weight = f"SUM(ABS({m.numerator}))"
-        top = self.con.execute(
+        top = self._cur().execute(
             f'SELECT "{dimension}" FROM fact WHERE "{dimension}" IS NOT NULL '
             f"GROUP BY 1 ORDER BY {weight} DESC LIMIT {int(d.max_segments)}").df().iloc[:, 0]
         quoted = ", ".join("'" + str(v).replace("'", "''") + "'" for v in top)
@@ -184,7 +200,7 @@ class Dataset:
         parent = self.dimensions[dimension].parent
         if not parent:
             return None
-        rows = self.con.execute(
+        rows = self._cur().execute(
             f'SELECT DISTINCT "{parent}" FROM fact WHERE CAST("{dimension}" AS VARCHAR) = ? LIMIT 1',
             [segment]).fetchall()
         return str(rows[0][0]) if rows else None
@@ -201,10 +217,10 @@ class Dataset:
         low = cleaned.lower()
         if ";" in cleaned or not (low.startswith("select") or low.startswith("with")):
             raise ValueError("Only a single SELECT query is allowed.")
-        return self.sandbox.execute(f"SELECT * FROM ({cleaned}) LIMIT {int(limit)}").df()
+        return self._cur(sandbox=True).execute(f"SELECT * FROM ({cleaned}) LIMIT {int(limit)}").df()
 
     def schema_text(self) -> str:
-        cols = self.con.execute("DESCRIBE fact").df()
+        cols = self._cur().execute("DESCRIBE fact").df()
         return ", ".join(f"{r.column_name} ({r.column_type})" for r in cols.itertuples())
 
     # ---------------------------------------------------------------- formatting
