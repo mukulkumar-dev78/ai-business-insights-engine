@@ -1,0 +1,38 @@
+{
+ "week": "2011-11-28",
+ "dataset": "UK online gift retailer",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "generated_on": "2026-12-19",
+ "memo": "## Weekly business check - week of 2011-11-28\n\n**All monitored KPIs are within their normal range.** No investigation needed this week.",
+ "memo_source": "offline",
+ "verifier": {
+  "passed": true,
+  "unsupported": []
+ },
+ "trace": [
+  {
+   "agent": "Monitor",
+   "detail": "0 KPI alert(s), 0 hidden segment problem(s)",
+   "llm": false,
+   "seconds": 1.9
+  },
+  {
+   "agent": "Triage",
+   "detail": "Nothing unusual - no investigation needed",
+   "llm": false,
+   "seconds": 0.0
+  },
+  {
+   "agent": "Writer",
+   "detail": "All-clear memo",
+   "llm": false,
+   "seconds": 0.0
+  },
+  {
+   "agent": "Verifier",
+   "detail": "All numbers traced to the facts",
+   "llm": false,
+   "seconds": 0.0
+  }
+ ]
+}

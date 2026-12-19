@@ -65,8 +65,10 @@ def investigation_facts(ds: Dataset, inv: dict, fc: dict | None = None) -> dict:
                            f"({ch}); historically moves with {m.label} (correlation {d['history_correlation']:.2f})")
     if drivers:
         f["drivers"] = drivers
-    if m.format == "pct" and inv.get("den_now"):
-        f["orders_affected_this_week"] = f"{abs(inv['change']) * inv['den_now']:,.0f}"
+    if m.format == "pct" and inv.get("den_now") and m.denominator_unit:
+        # only when the denominator is a count (e.g. delivered orders), never for money
+        f[f"extra_{m.denominator_unit.replace(' ', '_')}_affected_this_week"] = \
+            f"{abs(inv['change']) * inv['den_now']:,.0f}"
     if fc:
         f["forecast_next_4_weeks"] = [f"{p['week']}: {ds.fmt(inv['metric'], p['value'])} "
                                       f"(range {ds.fmt(inv['metric'], p['low'])} to {ds.fmt(inv['metric'], p['high'])})"

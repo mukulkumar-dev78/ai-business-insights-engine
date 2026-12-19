@@ -83,7 +83,8 @@ flowchart LR
 - **Honest "I don't know".** If no segment explains the change more than its normal size, the verdict is *broad-based*. It does not invent a weak root cause.
 - **Root-cause scoring in one sentence:** *"Sellers from state BA are normally <1% of revenue but made 71% of this week's jump: about 70 points of excess concentration."* (a real finding, week of 2017-08-28) Scores are discounted when a segment swings like this every week (surprise weighting), and the simpler parent level wins ties (region beats state).
 - **Safe agent SQL.** Model-written SQL runs as a single SELECT on a sandboxed DuckDB connection with file-system access disabled and its configuration locked. Writes, file reads and setting changes are blocked; the unit tests check this.
-- **Works with no API key.** Every LLM agent has a deterministic fallback, so a free-tier rate limit never breaks the demo.
+- **Built to survive free tiers.** The LLM client walks an ordered model list (switching immediately when a model is retired or its quota is used up), and featured weeks ship with saved AI runs (`scripts/build_demo.py`). With no API key at all, every LLM agent falls back to a deterministic template, so the demo never breaks.
+- **"Where", not "why".** The prompts tell the LLM that the facts show *where* a change is concentrated, so any explanation must be written as a hypothesis to check, and the first recommended action is to confirm the cause. (Added after live testing, when an early memo claimed an unproven "product defect".)
 - **Runs on a 2-core laptop with 4 GB RAM.** DuckDB and Parquet do the work, the slow inner loop is pure Python (about 50× faster than `np.median` on 8 values), and the data is pre-aggregated where sums allow it (UCI: 1M lines become a 0.4 MB cube with no information lost).
 
 ## Tech stack

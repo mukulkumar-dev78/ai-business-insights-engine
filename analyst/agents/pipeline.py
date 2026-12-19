@@ -154,8 +154,11 @@ class Analyst:
             try:
                 out = self.llm.json(
                     "You are a senior business analyst. Propose 2-4 concrete, prioritized actions a manager "
-                    "can take this week. Each action must follow from a finding in the facts. Do not invent "
-                    "numbers: you may only use numbers exactly as written in the facts. Answer JSON: "
+                    "can take this week. Each action must follow from a finding in the facts. The facts show "
+                    "WHERE a change is concentrated, not WHY: the first action for a problem should confirm the "
+                    "cause with the owning team; keep actions proportionate (no drastic steps before the cause "
+                    "is confirmed). Do not invent numbers: you may only use numbers exactly as written in the "
+                    "facts. Answer JSON: "
                     '{"actions": [{"action": "...", "owner": "<team>", "because": "<finding it addresses>", '
                     '"priority": "high|medium|low"}]}',
                     f"Business: {self.ds.description}\nFacts:\n{json.dumps(state['facts'], indent=1, ensure_ascii=False)}")
@@ -187,8 +190,10 @@ class Analyst:
                      "'### Recommended actions'; '### Confidence & caveats'. Plain business English, short "
                      "sentences, no jargon (say 'share of the drop', not 'movement share'). "
                      "STRICT RULE: use only numbers that appear in the facts, copied exactly. Never compute "
-                     "new numbers. If the verdict is BROAD-BASED, say clearly that no single segment explains "
-                     "it and list what to check (platform-wide or external causes) - do not invent a cause."},
+                     "new numbers. The facts show WHERE a change is concentrated, not WHY it happened: never "
+                     "state a reason the facts do not contain (e.g. 'a product defect') - phrase possible "
+                     "explanations as hypotheses to check. If the verdict is BROAD-BASED, say clearly that no "
+                     "single segment explains it and list what to check (platform-wide or external causes)."},
                     {"role": "user", "content":
                      f"Business: {self.ds.description}\nWeek of {state['week']}\n"
                      f"Facts:\n{json.dumps(facts, indent=1, ensure_ascii=False)}\nActions:\n{json.dumps(actions, indent=1, ensure_ascii=False)}{feedback}"}],

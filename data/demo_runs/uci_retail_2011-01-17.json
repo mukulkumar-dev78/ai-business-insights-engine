@@ -1,0 +1,56 @@
+{
+ "week": "2011-01-17",
+ "dataset": "UK online gift retailer",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "generated_on": "2026-12-19",
+ "memo": "**Executive Memo: Sharp Increase in Order Cancellations for Week of 2011-01-17**\n\n### What happened\nThe cancelled value share rose from 2.3% to 37.7%, a change of +35.4 pts. This spike is localized to a single product segment.\n\n### Why\nThe \"MEDIUM CERAMIC TOP STORAGE JAR\" accounts for 98% of the movement in cancelled value share. This item is new this week and has reached a 100.0% cancellation rate. Normally, this segment represents <1% of the business. We are currently investigating if this is due to a fulfillment error, inventory data mismatch, or a technical issue with the new product listing.\n\n### What happens next\nThe forecast for the next four weeks suggests the cancellation rate will return to more typical levels, with projections of 5.1% for 2011-01-24, 5.1% for 2011-01-31, 5.2% for 2011-02-07, and 5.3% for 2011-02-14.\n\n### Recommended actions\n*   **Operations/Warehouse Team:** Investigate the fulfillment and inventory status of the \"MEDIUM CERAMIC TOP STORAGE JAR\" immediately to determine why 100% of orders are being cancelled. (Priority: High)\n*   **E-commerce/Merchandising Team:** Review the product listing and stock availability for the \"MEDIUM CERAMIC TOP STORAGE JAR\" to ensure customers are not ordering out-of-stock or mislabeled items. (Priority: High)\n\n### Confidence & caveats\nConfidence in this assessment is high because the \"MEDIUM CERAMIC TOP STORAGE JAR\" accounts for 98% of the movement. The primary caveat is that the item is new this week; we must confirm if the issue is a systemic error in the product launch or a physical stock discrepancy.",
+ "memo_source": "llm",
+ "verifier": {
+  "passed": true,
+  "unsupported": []
+ },
+ "trace": [
+  {
+   "agent": "Monitor",
+   "detail": "2 KPI alert(s), 0 hidden segment problem(s)",
+   "llm": false,
+   "seconds": 2.98
+  },
+  {
+   "agent": "Triage",
+   "detail": "Investigating: Cancelled value share",
+   "llm": true,
+   "seconds": 0.76
+  },
+  {
+   "agent": "Investigator",
+   "detail": "Cancelled value share: Product = MEDIUM CERAMIC TOP STORAGE JAR",
+   "llm": false,
+   "seconds": 0.73
+  },
+  {
+   "agent": "Forecaster",
+   "detail": "4-week outlook for 1 metric(s)",
+   "llm": false,
+   "seconds": 0.08
+  },
+  {
+   "agent": "Advisor",
+   "detail": "2 action(s)",
+   "llm": true,
+   "seconds": 1.04
+  },
+  {
+   "agent": "Writer",
+   "detail": "Memo drafted (llm)",
+   "llm": true,
+   "seconds": 1.59
+  },
+  {
+   "agent": "Verifier",
+   "detail": "All numbers traced to the facts",
+   "llm": false,
+   "seconds": 0.0
+  }
+ ]
+}

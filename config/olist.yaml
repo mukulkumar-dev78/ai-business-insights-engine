@@ -37,6 +37,7 @@ metrics:
     denominator: "CASE WHEN is_late IS NULL THEN 0 ELSE 1 END"
     format: pct
     min_abs_change: 0.01          # ignore moves smaller than 1 percentage point
+    denominator_unit: delivered orders
     higher_is_better: false
   delivery_days:
     label: Avg delivery time (days)
@@ -50,6 +51,7 @@ metrics:
     denominator: "CASE WHEN review_score IS NULL THEN 0 ELSE 1 END"
     format: pct
     min_abs_change: 0.01
+    denominator_unit: reviewed orders
     higher_is_better: false
     drivers: {related: [late_rate, delivery_days]}
   cancel_rate:
@@ -58,6 +60,7 @@ metrics:
     denominator: "1"
     format: pct
     min_abs_change: 0.005
+    denominator_unit: orders
     higher_is_better: false
 
 dimensions:

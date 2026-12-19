@@ -26,6 +26,7 @@ class Metric:
     higher_is_better: bool = True
     drivers: dict = field(default_factory=dict)
     min_abs_change: float = 0.0       # moves smaller than this are never alerts
+    denominator_unit: str | None = None   # what the denominator counts, e.g. "delivered orders"
 
     @property
     def is_ratio(self) -> bool:
@@ -212,7 +213,8 @@ class Dataset:
             return "n/a"
         f = self.metrics[metric].format
         if f == "money":
-            return f"{self.currency}{value:,.0f}"
+            sign = "-" if value < 0 else ""
+            return f"{sign}{self.currency}{abs(value):,.0f}"
         if f == "pct":
             return f"{value * 100:.1f}%"
         if f == "int":

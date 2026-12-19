@@ -84,7 +84,10 @@ class QA:
         system = (
             f"You are a data analyst for: {self.ds.description}\n"
             f"Data covers weeks {self.ds.weeks[0].date()} to {self.ds.weeks[-1].date()} (weeks start on Monday). "
-            f"Currency {self.ds.currency}.\nMetrics: " + "; ".join(f"{k} = {m.label}" for k, m in self.ds.metrics.items())
+            f"Currency {self.ds.currency}.\nMetrics (when writing SQL, use EXACTLY these definitions so "
+            "your numbers match the dashboard):\n" + "\n".join(
+                f"- {k} ({m.label}) = SUM({m.numerator})" + (f" / SUM({m.denominator})" if m.denominator else "")
+                for k, m in self.ds.metrics.items())
             + "\nDimensions: " + "; ".join(f"{k} = {d.label}" for k, d in self.ds.dimensions.items())
             + f"\nTable `fact` columns: {self.ds.schema_text()}\n"
             "Rules: always get numbers from tools - never guess or do mental maths on large numbers. "
@@ -98,10 +101,11 @@ class QA:
             calls = msg.tool_calls or []
             if not calls:
                 return {"answer": msg.content or "", "steps": steps}
-            msgs.append({"role": "assistant", "content": msg.content or "",
-                         "tool_calls": [{"id": c.id, "type": "function",
-                                         "function": {"name": c.function.name, "arguments": c.function.arguments}}
-                                        for c in calls]})
+            # Echo the assistant turn back exactly as received: Gemini 3 attaches a
+            # `thought_signature` to each tool call and rejects the next turn without it.
+            turn = msg.model_dump(exclude_none=True)
+            turn["content"] = msg.content or ""
+            msgs.append(turn)
             for c in calls:
                 args: dict = {}
                 try:

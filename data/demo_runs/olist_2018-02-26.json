@@ -1,0 +1,56 @@
+{
+ "week": "2018-02-26",
+ "dataset": "Olist marketplace",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "generated_on": "2026-12-19",
+ "memo": "**Late delivery and bad review rates significantly worsened during the week of 2018-02-26.**\n\n### What happened\n*   **Late delivery rate:** Increased from 9.9% to 29.0% (+19.1 pts). This impacted 352 extra delivered orders.\n*   **Bad review rate (1-2 stars):** Increased from 17.4% to 28.8% (+11.4 pts). This impacted 215 extra reviewed orders.\n\n### Why\nThe issues are localized to specific customer states and product categories:\n*   **Delivery:** The RJ and MG segments account for 39% of the movement in late deliveries, despite normally representing 25% of the business. The RJ segment rose from 22.7% to 53.3%, and MG rose from 6.4% to 29.5%.\n*   **Reviews:** The RJ segment accounts for 32% of the movement in bad reviews. Within RJ, the categories of computers_accessories, electronics, and bed_bath_table are primary drivers.\n*   **Hypothesis:** The increase in bad reviews is likely linked to delivery performance, as the late delivery rate for these reviews rose from 7.8% to 29.0% and average delivery time increased from 14.91 to 19.09 days.\n\n### What happens next\nWe expect these metrics to remain elevated over the next four weeks:\n*   **Late delivery rate:** Forecasted to reach 29.3% by 2018-03-05 and 30.3% by 2018-03-26.\n*   **Bad review rate:** Forecasted to reach 25.6% by 2018-03-05 and 26.0% by 2018-03-26.\n\n### Recommended actions\n*   **Logistics Operations:** Investigate regional carrier disruptions or infrastructure issues in RJ and MG. These areas represent 39% of the movement in late deliveries.\n*   **Customer Experience / Category Management:** Interview teams to identify service failures for computers_accessories, electronics, and bed_bath_table in the RJ region. These categories are driving 44% of the movement in bad review rates.\n\n### Confidence & caveats\n*   **Confidence:** High. The data shows clear concentration in the RJ and MG regions.\n*   **Caveats:** The root cause analysis identifies where the change is concentrated but does not confirm the underlying operational failure. We are currently testing the hypothesis that regional logistics disruptions are the primary driver for both delivery delays and subsequent negative customer feedback.",
+ "memo_source": "llm",
+ "verifier": {
+  "passed": true,
+  "unsupported": []
+ },
+ "trace": [
+  {
+   "agent": "Monitor",
+   "detail": "2 KPI alert(s), 0 hidden segment problem(s)",
+   "llm": false,
+   "seconds": 8.99
+  },
+  {
+   "agent": "Triage",
+   "detail": "Investigating: Late delivery rate, Bad review rate (1-2 stars)",
+   "llm": true,
+   "seconds": 0.88
+  },
+  {
+   "agent": "Investigator",
+   "detail": "Late delivery rate: Customer state = RJ, MG; Bad review rate (1-2 stars): Customer state = RJ",
+   "llm": false,
+   "seconds": 4.64
+  },
+  {
+   "agent": "Forecaster",
+   "detail": "4-week outlook for 2 metric(s)",
+   "llm": false,
+   "seconds": 0.21
+  },
+  {
+   "agent": "Advisor",
+   "detail": "2 action(s)",
+   "llm": true,
+   "seconds": 0.99
+  },
+  {
+   "agent": "Writer",
+   "detail": "Memo drafted (llm)",
+   "llm": true,
+   "seconds": 2.14
+  },
+  {
+   "agent": "Verifier",
+   "detail": "All numbers traced to the facts",
+   "llm": false,
+   "seconds": 0.0
+  }
+ ]
+}

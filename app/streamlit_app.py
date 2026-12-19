@@ -27,6 +27,13 @@ BAD, GOOD, INK, INK2 = "#dc3c3d", "#0aac23", "#191919", "#666666"
 DATASETS = {"Online marketplace (Olist, Brazil)": "config/olist.yaml",
             "Online gift retailer (UCI, UK)": "config/uci_retail.yaml"}
 DEMO_DIR = ROOT / "data" / "demo_runs"
+FEATURED = {  # real incidents found by the analyst - good starting points for a demo
+    "config/olist.yaml": {"2017-08-28": "one new seller lifts revenue",
+                          "2017-11-20": "Black Friday: late deliveries",
+                          "2018-02-26": "late-delivery spike",
+                          "2018-05-21": "revenue -42%, broad-based"},
+    "config/uci_retail.yaml": {"2011-01-17": "one giant cancelled order"},
+}
 
 st.set_page_config(page_title="Autonomous AI Analyst", page_icon="🕵️", layout="wide")
 
@@ -50,8 +57,11 @@ def hidden_scan(cfg: str, week: str) -> pd.DataFrame:
 
 
 @st.cache_data(show_spinner=False)
-def run_analyst(cfg: str, week: str, llm_key_present: bool) -> dict:
-    state = Analyst(load_dataset(cfg)).run(week)
+def run_analyst(cfg: str, week: str, use_llm: bool) -> dict:
+    llm = LLM()
+    if not use_llm:
+        llm._client = None                 # statistics + template only (fast, no API calls)
+    state = Analyst(load_dataset(cfg), llm).run(week)
     return json.loads(json.dumps(state, default=str))
 
 
@@ -86,7 +96,11 @@ with st.sidebar:
     scan = kpi_scan(cfg)
     bad_weeks = set(scan.loc[scan["flag"] & scan["is_bad"], "week"])
     weeks = list(reversed(ds.weeks[ds.min_history:]))
-    week_ts = st.selectbox("Week (Monday start)", weeks, index=0,
+    featured = FEATURED.get(cfg, {})
+    pick = st.radio("Featured weeks", ["(choose any week below)"] + list(featured),
+                    format_func=lambda k: k if k not in featured else f"{k} - {featured[k]}")
+    default_idx = weeks.index(pd.Timestamp(pick)) if pick in featured else 0
+    week_ts = st.selectbox("Week (Monday start)", weeks, index=default_idx,
                            format_func=lambda w: f"{w.date()}  {'⚠️' if w in bad_weeks else ''}")
     week = str(pd.Timestamp(week_ts).date())
     st.caption("⚠️ = the Monitor found a problem that week")
@@ -157,15 +171,29 @@ with tab_mon:
 with tab_inv:
     st.markdown(f"### Weekly investigation - week of {week}")
     st.caption("Seven agents: Monitor → Triage → Investigator → Forecaster → Advisor → Writer → Verifier.")
-    saved = None if llm.available else demo_run(cfg, week)
-    go_btn = st.button("▶ Run the AI analyst", type="primary")
-    if go_btn or st.session_state.get("ran_for") == (cfg, week):
-        st.session_state["ran_for"] = (cfg, week)
-        with st.spinner("Agents at work..."):
-            state = run_analyst(cfg, week, llm.available)
-        if saved and state.get("memo_source", "").startswith("offline") and state.get("focus"):
-            state["memo"], state["memo_source"] = saved["memo"], f"saved AI run ({saved.get('model', 'LLM')})"
-            state["trace"] = saved.get("trace", state["trace"])
+    saved = demo_run(cfg, week)
+    b1, b2 = st.columns([1, 3])
+    go_btn = b1.button("▶ Run the AI analyst", type="primary")
+    live_btn = b2.button("↻ Re-run live with AI", disabled=not (saved and llm.available),
+                         help="Featured weeks show a saved AI run instantly; this re-runs every agent live.")
+    if live_btn:
+        st.session_state["ran_for"] = (cfg, week, "live")
+    elif go_btn:
+        st.session_state["ran_for"] = (cfg, week, "saved" if saved else ("live" if llm.available else "offline"))
+    ran = st.session_state.get("ran_for")
+    if ran and ran[:2] == (cfg, week):
+        mode = ran[2]
+        if mode == "live":
+            with st.spinner("Agents at work with live AI (free tier: usually 30-90 seconds)..."):
+                state = run_analyst(cfg, week, True)
+        else:
+            with st.spinner("Agents at work..."):
+                state = run_analyst(cfg, week, False)
+            if mode == "saved" and state.get("focus"):
+                state["memo"] = saved["memo"]
+                state["memo_source"] = f"saved live AI run ({saved.get('model')}, {saved.get('generated_on')})"
+                state["trace"] = saved.get("trace", state["trace"])
+                state["verifier"] = saved.get("verifier", state.get("verifier"))
 
         c1, c2 = st.columns([1, 2])
         with c1:

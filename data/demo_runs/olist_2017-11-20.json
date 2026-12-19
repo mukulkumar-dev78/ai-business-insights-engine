@@ -1,0 +1,56 @@
+{
+ "week": "2017-11-20",
+ "dataset": "Olist marketplace",
+ "model": "gemini/gemini-3.1-flash-lite",
+ "generated_on": "2026-12-19",
+ "memo": "**Late delivery and bad review rates spiked significantly in the RJ region during the week of 2017-11-20.**\n\n### What happened\nOur late delivery rate rose from 5.8% to 19.4% (+13.6 pts). Simultaneously, the bad review rate (1-2 stars) increased from 12.9% to 21.8% (+8.9 pts). This week, 396 extra orders were delivered late and 265 extra orders received bad reviews.\n\n### Why\nThe issue is localized to the RJ state. While RJ normally represents 14% of our business, it accounts for 34% of the movement in late deliveries and 32% of the movement in bad reviews. Within RJ, the \"bed_bath_table\" and \"watches_gifts\" categories are the primary drivers of these spikes. For example, late delivery rates for \"bed_bath_table\" in RJ rose from 8.2% to 59.2%, and \"watches_gifts\" rose from 6.0% to 65.4%.\n\n### What happens next\nWe expect these metrics to remain elevated. The late delivery rate is forecast to be 18.7% by 2017-11-27 and 19.5% by 2017-12-18. The bad review rate is forecast to be 15.2% by 2017-11-27 and 16.0% by 2017-12-18.\n\n### Recommended actions\n*   **Logistics Operations:** Investigate potential carrier disruptions or infrastructure issues specifically in the RJ state.\n*   **Category Management:** Determine if seller-side fulfillment bottlenecks or inventory issues exist for \"bed_bath_table\" and \"watches_gifts\" in the RJ region.\n*   **Customer Experience:** Review customer support tickets from the RJ region to identify common themes related to the delivery delays.\n\n### Confidence & caveats\nWe have high confidence that the issue is concentrated in the RJ state and specifically within the \"bed_bath_table\" and \"watches_gifts\" categories. We are currently testing the hypothesis that regional logistics failures are the primary driver, given the 0.80 correlation between delivery time and bad reviews.",
+ "memo_source": "llm",
+ "verifier": {
+  "passed": true,
+  "unsupported": []
+ },
+ "trace": [
+  {
+   "agent": "Monitor",
+   "detail": "4 KPI alert(s), 0 hidden segment problem(s)",
+   "llm": false,
+   "seconds": 7.85
+  },
+  {
+   "agent": "Triage",
+   "detail": "Investigating: Late delivery rate, Bad review rate (1-2 stars)",
+   "llm": true,
+   "seconds": 0.97
+  },
+  {
+   "agent": "Investigator",
+   "detail": "Late delivery rate: Customer state = RJ; Bad review rate (1-2 stars): Customer state = RJ",
+   "llm": false,
+   "seconds": 3.82
+  },
+  {
+   "agent": "Forecaster",
+   "detail": "4-week outlook for 2 metric(s)",
+   "llm": false,
+   "seconds": 0.11
+  },
+  {
+   "agent": "Advisor",
+   "detail": "3 action(s)",
+   "llm": true,
+   "seconds": 1.42
+  },
+  {
+   "agent": "Writer",
+   "detail": "Memo drafted (llm)",
+   "llm": true,
+   "seconds": 2.02
+  },
+  {
+   "agent": "Verifier",
+   "detail": "All numbers traced to the facts",
+   "llm": false,
+   "seconds": 0.0
+  }
+ ]
+}
