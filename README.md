@@ -4,7 +4,7 @@
 
 > "Revenue fell 42% last week. Why?" When a manager asks this, an analyst usually spends a day or two slicing the data by region, product, channel and customer type. This project automates that loop and **measures how often it gets the answer right.**
 
-[Live demo](#) · [How it works](#how-it-works) · [Proof it works](#proof-it-works-measured-not-claimed) · [Run locally](#run-locally)
+**[Live demo](https://autonomous-ai--analyst.streamlit.app/)** · [How it works](#how-it-works) · [Proof it works](#proof-it-works-measured-not-claimed) · [Run locally](#run-locally)
 
 ![Investigation for Black Friday 2017: the AI memo with every number verified, next to the seven agent steps that produced it](docs/investigation.png)
 
