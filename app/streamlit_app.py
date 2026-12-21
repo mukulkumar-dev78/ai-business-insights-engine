@@ -1,4 +1,4 @@
-"""Autonomous AI Analyst - Streamlit app.
+"""AI Business Insights Engine - Streamlit app.
 
 Run locally:  streamlit run app/streamlit_app.py
 """
@@ -37,7 +37,7 @@ FEATURED = {  # real incidents the analyst found - good starting points for a wa
 }
 CHART_CONFIG = {"displayModeBar": False}
 
-st.set_page_config(page_title="Weekly Business Analyst", layout="wide", initial_sidebar_state="expanded")
+st.set_page_config(page_title="AI Business Insights Engine", layout="wide", initial_sidebar_state="expanded")
 
 st.markdown("""
 <style>
@@ -213,7 +213,7 @@ with st.sidebar:
 
 st.markdown(f"""
 <div class="topbar">
-  <div><div class="brand">Weekly Business Analyst</div>
+  <div><div class="brand">AI Business Insights Engine</div>
        <div class="brand-sub">What changed this week, why, and what to do next</div></div>
   <div class="context"><b>{esc(ds.name)}</b><br>Week of {nice_date(week)}</div>
 </div>""", unsafe_allow_html=True)

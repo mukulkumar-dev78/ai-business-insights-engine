@@ -1,10 +1,10 @@
-# Autonomous AI Analyst
+# AI Business Insights Engine
 
 **A multi-agent AI system that watches a business's KPIs, finds out *why* a number moved, and writes the manager a one-page memo, in seconds rather than the day or two an analyst usually spends drilling down.**
 
 > "Revenue fell 42% last week. Why?" When a manager asks this, an analyst usually spends a day or two slicing the data by region, product, channel and customer type. This project automates that loop and **measures how often it gets the answer right.**
 
-**[Live demo](https://autonomous-ai--analyst.streamlit.app/)** · [How it works](#how-it-works) · [Proof it works](#proof-it-works-measured-not-claimed) · [Run locally](#run-locally)
+**[Live demo](https://ai-business-insights-engine.streamlit.app/)** · [How it works](#how-it-works) · [Proof it works](#proof-it-works-measured-not-claimed) · [Run locally](#run-locally)
 
 ![Investigation for Black Friday 2017: the AI memo with every number verified, next to the seven agent steps that produced it](docs/investigation.png)
 
